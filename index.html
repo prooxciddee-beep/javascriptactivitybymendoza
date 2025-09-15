@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple HTML Elements</title>
+</head>
+<body>
+    <h1>Activity Sept 15 By Mendoza</h1>
+    
+    <button onclick="showMessage()">Click Me!</button>
+    
+    <p>
+        <label>name:</label>
+        <input type="text" id="name" onchange="greetUser()">
+        <span id="greeting"></span>
+    </p>
+    
+    <p>
+        <label>color:</label>
+        <select id="color" onchange="changeBackground()">
+            <option value="">-- Select --</option>
+            <option value="white">White</option>
+            <option value="lightblue">Light Blue</option>
+            <option value="lightgreen">Light Green</option>
+        </select>
+    </p>
+    
+    <p>
+        <input type="checkbox" id="toggle" onchange="toggleVisibility()">
+        <label>Show hidden message</label>
+        <span id="hiddenMessage" style="display: none;">Messsage Has Been Found!</span>
+    </p>
+    
+    <p>
+        <label>Increase The Progress:</label>
+        <progress id="progress" value="0" max="100"></progress>
+        <button onclick="increaseProgress()">Add 10%</button>
+    </p>
+    
+    <script>
+        function showMessage() {
+            alert('Button clicked!');
+        }
+        
+        function greetUser() {
+            const name = document.getElementById('name').value;
+            if (name) {
+                document.getElementById('greeting').textContent = `Hello, ${name}!`;
+            } else {
+                document.getElementById('greeting').textContent = '';
+            }
+        }
+        
+        function changeBackground() {
+            const color = document.getElementById('color').value;
+            document.body.style.backgroundColor = color || 'white';
+        }
+        
+        function toggleVisibility() {
+            const checkbox = document.getElementById('toggle');
+            const message = document.getElementById('hiddenMessage');
+            message.style.display = checkbox.checked ? 'inline' : 'none';
+        }
+        
+        function increaseProgress() {
+            const progressBar = document.getElementById('progress');
+            let currentValue = parseInt(progressBar.value);
+            if (currentValue < 100) {
+                progressBar.value = Math.min(currentValue + 10, 100);
+            }
+        }
+    </script>
+</body>
+</html>
